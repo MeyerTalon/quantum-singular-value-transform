@@ -1,0 +1,7 @@
+jupyter
+pylatexenc
+matplotlib
+scikit-learn
+pennylane
+pennylane-lightning
+pyqsp
