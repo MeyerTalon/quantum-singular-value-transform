@@ -1,15 +1,7 @@
 Circuit for 4x4 System
 ======================================================================
 
-Top-level Circuit:
-ancilla1: ──H────X─╭●─╭●────╭●────╭●──X─╭●──╭●───────╭●───────╭●───H─┤  State
-ancilla2: ─────────╰H─├○────├○────╰H────╰H†─├(QSVT)†─├(QSVT)†─╰H†────┤  State
-       0: ─╭|Ψ⟩───────├QSVT─├QSVT───────────├(QSVT)†─├(QSVT)†────────┤  State
-       1: ─├|Ψ⟩───────├QSVT─├QSVT───────────├(QSVT)†─├(QSVT)†────────┤  State
-       2: ─├|Ψ⟩───────├QSVT─├QSVT───────────├(QSVT)†─├(QSVT)†────────┤  State
-       3: ─╰|Ψ⟩───────╰QSVT─╰QSVT───────────╰(QSVT)†─╰(QSVT)†────────┤  State
-
-Expanded Circuit:
+Circuit Diagram:
 ancilla1: ──H────X─╭●─╭●────╭●────╭●──X─╭●──╭●───────╭●───────╭●───H─┤  State
 ancilla2: ─────────╰H─├○────├○────╰H────╰H†─├(QSVT)†─├(QSVT)†─╰H†────┤  State
        0: ─╭|Ψ⟩───────├QSVT─├QSVT───────────├(QSVT)†─├(QSVT)†────────┤  State

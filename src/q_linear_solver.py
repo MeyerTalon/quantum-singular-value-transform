@@ -231,40 +231,86 @@ def print_circuit_diagram(
     phi: np.ndarray,
     title: str = "Circuit Diagram",
     save_path: Optional[str] = None,
+    save_image: bool = True,
+    style: str = "default",
+    figsize: Tuple[int, int] = (14, 8),
 ) -> None:
     """
-    Print and optionally save circuit diagram.
+    Print and optionally save circuit diagram in both text and visual formats.
     
     Args:
         circuit: QNode circuit
         phi: Phase angles (needed to draw circuit)
         title: Title for the diagram
-        save_path: Path to save diagram (optional)
+        save_path: Path to save text diagram (optional)
+        save_image: If True, also save a matplotlib PNG image
+        style: Circuit style ('default', 'sketch', 'pennylane', 'iqp')
+        figsize: Figure size for matplotlib diagram (width, height)
     """
     print(f"\n{title}")
     print("=" * 70)
     
-    # Draw circuit at top level
-    circuit_str = qml.draw(circuit, level="top")(phi)
-    print(circuit_str)
-    
-    # Draw expanded circuit
-    print("\nExpanded Circuit:")
+    # Draw text circuit
+    print("\nCircuit (text):")
     print("-" * 70)
-    expanded_str = qml.draw(circuit)(phi)
+    expanded_str = qml.draw(circuit, max_length=120)(phi)
     print(expanded_str)
     
-    # Save to file if path provided
+    # Save text version if path provided
     if save_path:
         os.makedirs(os.path.dirname(save_path) if os.path.dirname(save_path) else '.', exist_ok=True)
         with open(save_path, 'w') as f:
             f.write(f"{title}\n")
             f.write("=" * 70 + "\n\n")
-            f.write("Top-level Circuit:\n")
-            f.write(circuit_str + "\n\n")
-            f.write("Expanded Circuit:\n")
+            f.write("Circuit Diagram:\n")
             f.write(expanded_str + "\n")
-        print(f"\nCircuit diagram saved to: {save_path}")
+        print(f"\nText circuit diagram saved to: {save_path}")
+    
+    # Create and save matplotlib visualization
+    if save_image:
+        try:
+            # Generate image path from text path
+            if save_path:
+                image_path = save_path.replace('.txt', '.png')
+            else:
+                image_path = None
+            
+            # Create matplotlib figure
+            fig, ax = qml.draw_mpl(
+                circuit,
+                style=style,
+                fig=plt.figure(figsize=figsize),
+                fontsize=10,
+                wire_options={"linewidth": 2, "color": "#1f77b4"},
+                label_options={"fontsize": 9},
+            )(phi)
+            
+            # Add title
+            if title:
+                fig.suptitle(title, fontsize=14, fontweight='bold', y=0.98)
+            
+            # Adjust layout
+            plt.tight_layout(rect=[0, 0, 1, 0.96])
+            
+            # Save image
+            if image_path:
+                fig.savefig(
+                    image_path,
+                    dpi=150,
+                    bbox_inches='tight',
+                    facecolor='white',
+                    edgecolor='none'
+                )
+                print(f"Visual circuit diagram saved to: {image_path}")
+            else:
+                # Show if no path provided
+                plt.show()
+            
+            plt.close(fig)
+            
+        except Exception as e:
+            print(f"Warning: Could not create visual diagram: {e}")
+            print("Falling back to text-only output.")
 
 
 def run_multiple_systems() -> List[Tuple[str, Dict[str, Any]]]:

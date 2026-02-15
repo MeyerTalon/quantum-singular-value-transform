@@ -106,9 +106,17 @@ quantum-singular-value-transform/
 │   ├── q_linear_solver.py      # Main implementation
 │   └── tutorial_apply_qsvt.py  # Reference tutorial
 ├── circuit_diagrams/             # Generated circuit diagrams
+├── paper/                        # Academic paper and poster
 ├── requirements.txt             # Dependencies
 └── README.md                    # This file
 ```
+
+## Paper & Poster
+
+This project is accompanied by academic materials in the [`paper/`](paper/) directory:
+
+- **[QSVT-paper.pdf](paper/EECS_191C_Project-2.pdf)** — Academic paper describing the QSVT-based linear system solver, its theoretical foundation, and implementation details (UC Berkeley EECS 191C Final Project).
+- **[QSVT-poster.pdf](paper/EECS_C191A_Final_Project_Poster.pdf)** — Final project poster summarizing the approach and results (UC Berkeley EECS 191C Final Project).
 
 ## References
 
